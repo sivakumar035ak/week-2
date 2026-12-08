@@ -1,0 +1,37 @@
+Week 2 AI/ML Internship Project - Independent Task Test Report
+
+Test command: python independent_task/test_cases.py
+Test framework: unittest
+Date: 2026-12-08
+Result: 4 tests passed, 0 tests failed
+
+Case ID: TC-01 - Normal statistics
+Input: study_hours = [1.0,1.5,2.0,2.5,3.0,3.5,4.0,5.0]; quiz_marks = [42,48,55,62,68,74,81,88]
+Checks: mean = 2.8125; median = 2.75; population variance = 1.55859375; population standard deviation > 0; dot product = 1606.0; correlation > 0.99.
+Expected: Supplied calculations and a strongly positive Pearson correlation.
+Actual: Mean 2.8125; median 2.75; population variance 1.55859375; population standard deviation 1.248436522214886; dot product 1606.0; Pearson correlation 0.9949972141058697.
+Status: PASS
+
+Case ID: TC-02 - Outlier experiment
+Input: Replace final study_hours value 5.0 with 25.0.
+Checks: modified mean greater than original mean; median unchanged; modified population variance greater than original population variance.
+Expected: Mean and variance increase substantially; median remains unchanged.
+Actual: Original mean 2.8125, modified mean 5.3125; original median 2.75, modified median 2.75; original population variance 1.55859375, modified population variance 56.24609375.
+Status: PASS
+
+Case ID: TC-03 - Constant vector
+Input: constant = [5,5,5,5,5,5,5,5]; quiz_marks = [42,48,55,62,68,74,81,88]
+Checks: population standard deviation is zero; correlation is returned safely as None rather than producing a division-by-zero error.
+Expected: Undefined correlation handled safely.
+Actual: Standard deviation 0.0; safe_pearson_correlation returns None.
+Status: PASS
+
+Case ID: TC-04 - Gradient descent convergence and instability
+Input: x = study_hours; y = quiz_marks; initial w = 0.0; learning rates = 0.05 and 0.1 (convergence checks), and 0.3 (instability check); 100 iterations.
+Checks: stable rates lower final MSE, weights remain finite, and unstable rate demonstrates a non-convergent/divergent outcome.
+Expected: The 0.05 and 0.1 runs converge toward a stable weight; 0.3 diverges/oscillates to a very large finite weight in the tested implementation.
+Actual: 0.05 final w 21.201320 and MSE 161.584983; 0.1 final w 21.201040 and MSE 161.584984; 0.3 final w approximately -2.3043392014785414e+38 and MSE approximately 5.027886512836379e+74.
+Status: PASS
+
+Overall status: PASS
+Plot artifact: independent_task/loss_plot.png
